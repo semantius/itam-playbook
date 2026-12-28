@@ -20,7 +20,7 @@ import { spawnSync } from "node:child_process";
 
 const MODULE_NAME = "IT Asset Management";
 const MODULE_SLUG = "itam";
-const KEY_ENTITIES: string[] = ["Asset Model","Hardware Asset","Asset Category","Location","Manufacturer","Vendor","Asset Assignment","Department","Employee","Software License","Software Product","Asset Disposal","Asset Audit","Audit Result","Discovered Device","Discovery Source","Stock Item","Stock Transaction","Contract","License Assignment","Maintenance Record","Asset Acceptance","Depreciation Method","Data Wipe Record"];
+const KEY_ENTITIES: string[] = ["Asset Models","Assets","Locations","Manufacturers","Vendors","Asset Assignments","Departments","Employees","Software Licenses","Software Products","Asset Disposals","Contracts","Covered Assets","Asset Audits","Audit Results","License Assignments","Maintenance Records","Stock Items","Stock Transactions","Asset Requests","Agreement Signatures","Equipment Agreements","Planned Replacements","Replacement Plans","Software Installations","Purchase Order Lines","Purchase Orders","Data Wipes","Depreciation Methods"];
 
 type Module = { id: number; module_name: string; module_slug: string };
 type Entity = {

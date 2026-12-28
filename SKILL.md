@@ -3,12 +3,13 @@ name: itam-playbook
 description: >-
   Build a free IT Asset Management (ITAM) module on Semantius. Use for
   requests to build an ITAM, IT asset inventory, asset lifecycle or asset
-  tracking system, in any wording. Typical entities: Asset Model, Hardware
-  Asset, Asset Category, Location, Manufacturer, Vendor, Asset Assignment,
-  Department, Employee, Software License, Software Product, Asset Disposal,
-  Asset Audit, Audit Result. Agent-first system of record: entities,
-  relationships, roles, permissions, rules and business logic, from a data
-  model driven by metadata.
+  tracking system, in any wording. Typical entities: Asset Models, Assets,
+  Locations, Manufacturers, Vendors, Asset Assignments, Departments,
+  Employees, Software Licenses, Software Products, Asset Disposals, Contracts,
+  Covered Assets, Asset Audits, Audit Results, License Assignments,
+  Maintenance Records. Agent-first system of record: entities, relationships,
+  roles, permissions, rules and business logic, from a data model driven by
+  metadata.
 ---
 
 # ITAM Playbook
@@ -28,35 +29,42 @@ against the user's instance.
 
 **Core:**
 
-- Hardware asset register. Entities: Asset Model, Hardware Asset, Asset
-  Category, Location, Manufacturer, Vendor. Enums: Asset Status.
-- Asset assignment. Entities: Asset Assignment, Department, Employee,
-  Location. Enums: Asset Condition.
+- Asset inventory. Entities: Asset Models, Assets, Locations, Manufacturers,
+  Vendors. Enums: Asset Category.
+- Asset assignments. Entities: Asset Assignments, Assets, Departments,
+  Employees, Locations. Enums: Asset Condition.
+- Software licenses. Entities: Software Licenses, Software Products,
+  Manufacturers, Vendors. Enums: License Type, Software Category.
 
 **Common:**
 
-- Software license records. Entities: Software License, Software Product,
-  Manufacturer, Vendor. Enums: License Type, Software Category.
-- Retirement and disposal. Entities: Asset Disposal, Vendor. Enums: Disposal
-  Method, Retirement Reason.
-- Physical inventory audits. Entities: Asset Audit, Audit Result, Location.
+- Asset disposals. Entities: Asset Disposals, Assets, Vendors. Enums: Data
+  Destruction Method, Disposal Method, Retirement Reason.
+- Contracts. Entities: Contracts, Assets, Covered Assets, Vendors. Enums:
+  Contract Type.
+- Asset audits. Entities: Asset Audits, Audit Results, Assets, Locations.
   Enums: Asset Condition.
+- License assignments. Entities: License Assignments, Assets, Employees,
+  Software Licenses, Software Products.
+- Maintenance records. Entities: Maintenance Records, Assets, Vendors.
+  Enums: Maintenance Type.
 
 **Also available:**
 
-- Discovered device matching. Entities: Discovered Device, Discovery Source.
-- Accessories and consumables stock. Entities: Stock Item, Stock
-  Transaction, Employee.
-- Contracts and renewals. Entities: Contract, Vendor. Enums: Contract Type.
-- License seat assignment. Entities: License Assignment, Employee, Software
-  License, Software Product.
-- Repairs and maintenance. Entities: Maintenance Record, Vendor. Enums:
-  Maintenance Type.
-- Signed receipt of equipment. Entities: Asset Acceptance, Asset Assignment,
-  Employee.
-- Asset depreciation. Entities: Depreciation Method, Asset Category.
-- Data wipe records. Entities: Data Wipe Record, Vendor. Enums: Data Wipe
-  Method.
+- Accessories and consumables. Entities: Stock Items, Stock Transactions,
+  Employees, Locations. Enums: Stock Item Category.
+- Asset requests. Entities: Asset Requests, Asset Models, Departments,
+  Employees, Software Products. Enums: Asset Category.
+- Equipment agreements. Entities: Agreement Signatures, Equipment
+  Agreements, Asset Assignments, Employees.
+- Replacement planning. Entities: Planned Replacements, Replacement Plans,
+  Asset Models, Assets, Departments.
+- Software installations. Entities: Software Installations, Assets, Software
+  Licenses, Software Products.
+- Purchase orders. Entities: Purchase Order Lines, Purchase Orders, Asset
+  Models, Software Products, Vendors.
+- Data wipes. Entities: Data Wipes, Assets. Enums: Data Destruction Method.
+- Depreciation. Entities: Depreciation Methods, Assets.
 
 **On request:**
 
@@ -65,54 +73,41 @@ the user that they exist. Show the whole list when the user wants to see it.
 When the user asks for one, in the initial request or later, build it with
 these entities as the starting point. Reuse the ones the module already has.
 
-- Replacement planning. Entities: Asset Model, Replacement Plan,
-  Replacement Plan Item.
-- Equipment requests. Entities: Asset Model, Employee, Equipment Request.
-- Asset relationships. Entities: Asset Relationship.
-- Installed software and license compliance. Entities: Software
-  Installation, Software License, Software Product.
-- IT purchase orders. Entities: Asset Model, Purchase Order, Purchase
-  Order Line, Vendor.
-- Contract coverage per asset. Entities: Contract, Contract Coverage,
-  Vendor.
-- Mobile lines and plans. Entities: Employee, Mobile Line, Vendor.
-- Standard equipment kits. Entities: Asset Model, Equipment Kit, Equipment
-  Kit Item.
-- Loaner equipment reservations. Entities: Asset Reservation, Employee.
-- Signed equipment agreements. Entities: Asset Acceptance, Asset
-  Assignment, Employee, Equipment Agreement.
-- Disposal batches for a recycler. Entities: Asset Disposal, Disposal
-  Batch, Vendor.
-- License purchase history. Entities: License Purchase, Software License,
-  Software Product, Vendor.
-- Loss and theft reports. Entities: Employee, Loss Report.
-- Equipment shipping. Entities: Employee, Equipment Shipment, Location.
-- Leased equipment. Entities: Equipment Lease, Vendor.
-- Software requests. Entities: Employee, Equipment Request, Software
-  Product.
-- Assets of several companies. Entities: Company.
-- Cloud resource inventory. Entities: Cloud Resource.
-- Component tracking. Entities: Component.
-- Cost allocation to cost centers. Entities: Cost Allocation, Cost Center.
-- Internet domain names. Entities: Internet Domain.
-- IT budget tracking. Entities: IT Budget, Purchase Order, Purchase Order
-  Line.
-- Planned maintenance. Entities: Maintenance Plan, Maintenance Record,
-  Vendor.
-- Receiving deliveries. Entities: Goods Receipt, Goods Receipt Line,
-  Purchase Order, Purchase Order Line, Vendor.
-- Request approval in several steps. Entities: Employee, Equipment
-  Request, Request Approval.
-- Software usage tracking. Entities: Employee, License Assignment,
-  Software License, Software Product, Software Usage.
-- Stock per storeroom. Entities: Location, Stock Item, Stock Level, Stock
-  Transaction.
-- Lease return and buyout per device. Entities: Equipment Lease, Leased
-  Asset, Vendor.
-- Component installation history. Entities: Component, Component
-  Installation.
-- Shipments with several devices. Entities: Employee, Equipment Shipment,
-  Location, Shipment Item.
+- Lost and stolen assets. Entities: Assets, Employees, Loss Reports.
+- Asset shipments. Entities: Asset Shipments, Employees, Locations.
+- Discovered devices. Entities: Discovered Devices.
+- Mobile lines. Entities: Employees, Mobile Lines, Vendors.
+- Asset relationships. Entities: Asset Relationships.
+- Asset reservations. Entities: Asset Reservations, Employees.
+- Equipment kits. Entities: Asset Assignments, Asset Models, Employees,
+  Equipment Kits, Kit Items, Software Products.
+- Cost centers. Entities: Cost Centers.
+- Leases. Entities: Leases, Vendors.
+- Renewal decisions. Entities: Contracts, Employees, Renewals, Software
+  Licenses, Software Products, Vendors.
+- Software usage. Entities: Employees, License Assignments, Software
+  Licenses, Software Products, Software Usage Records.
+- Disposal batches. Entities: Asset Disposals, Disposal Batches, Vendors.
+- Domains and certificates. Entities: Certificates, Domain Names, Vendors.
+- License purchases. Entities: License Purchases, Software Licenses,
+  Software Products, Vendors.
+- IT budgeting. Entities: Budget Lines, Budgets, Contracts, Departments,
+  Software Licenses.
+- Maintenance schedules. Entities: Maintenance Records, Maintenance
+  Schedules, Vendors.
+- Software versions. Entities: Software Products, Software Versions.
+- Companies. Entities: Companies.
+- Components. Entities: Component Installations, Components,
+  Manufacturers.
+- Stock by location. Entities: Locations, Stock Items, Stock Levels, Stock
+  Transactions.
+- Request approvals. Entities: Asset Requests, Employees, Request
+  Approvals.
+- Cost splitting. Entities: Cost Allocations, Cost Centers.
+- Leased assets. Entities: Leased Assets, Leases, Vendors.
+- Mobile plans. Entities: Employees, Mobile Lines, Mobile Plans, Vendors.
+- Shipment items. Entities: Asset Shipments, Employees, Locations,
+  Shipment Items.
 
 **Related domains:**
 
@@ -121,26 +116,78 @@ with the entities it shares with this playbook. A shared entity may already
 exist on the instance, also under another name: look for it first and link
 to it.
 
-- IT Service Management (Department, Employee, Location, Vendor)
-- Configuration Management
-- Endpoint Management
-- Procurement and Accounts Payable (Company, Cost Center, Department,
-  Location, Vendor)
-- Fixed Asset Accounting (Company, Cost Center, Location, Vendor)
-- Human Resources (Company, Cost Center, Department, Employee, Location)
-- Identity and Access Management (Employee)
-- Security and Vulnerability Management
-- Cloud Cost Management
-- Project Management
+- IT service management (Departments, Employees, Locations, Vendors)
+- Configuration management
+- Endpoint management
+- Procurement (Companies, Cost Centers, Departments, Vendors)
+- Fixed asset accounting (Companies, Cost Centers, Departments, Employees,
+  Locations, Vendors)
+- Human resources (Companies, Cost Centers, Departments, Employees,
+  Locations)
+- Identity and access management (Employees)
+- Vulnerability Management
 
 Similar products: EZO AssetSonar, Freshservice, ManageEngine AssetExplorer,
-Snipe-IT, Lansweeper, InvGate Asset Management, Asset Panda.
+Snipe-IT, InvGate Asset Management, Lansweeper, Asset Panda.
 
 **Notes (modeling facts the build applies):**
 
-- Hardware Asset records the date it was placed in service (tax records).
-- Hardware Asset records when it was lost or stolen and whether personal
-  data on it was at risk (data breach notification laws).
+- Asset records the date it was placed in service (tax law).
+- Asset records which kind of protected data it holds, such as customer,
+  health or defense data (data security laws).
+- Asset Assignment records the employee responsible for the handover (health
+  privacy law).
+- Asset Disposal records whether the item is hazardous waste (waste law).
+
+**Implementation notes (not part of the build):**
+
+What systems of this kind can do with these entities beyond keeping their
+records, such as exchanging data with another system, the most used first.
+The module works without it, with records entered by hand. A note belongs to
+all the entities it names: when one of them is not built, because the user
+left out its feature or the entity, the note is dropped too. Set none of it
+up during the build, and do not ask about it. Step 5 writes it down for the
+user.
+
+- Employee directory sync (Departments, Employees): Bring employees and
+  departments in from the company directory, such as Microsoft Entra ID or
+  Google Workspace.
+- Barcode and QR code labels (Assets, Audit Results): Print barcode or QR
+  labels for assets and scan them with a phone or scanner.
+- Endpoint management sync (Assets, Discovered Devices): Fetch devices and
+  their details on a schedule from a device management tool such as
+  Microsoft Intune or Jamf.
+- Installed software sync (Software Installations, Software Products):
+  Bring the software installed on each device from a device management or
+  discovery tool regularly.
+- Device discovery (Assets, Software Installations): Scan the network or
+  run an agent on each device to find equipment and installed software.
+- Warranty lookup (Assets): Get the warranty end date from the
+  manufacturer by serial number.
+- Cloud resource import (Assets): Read virtual servers and other resources
+  from cloud providers such as AWS, Azure and Google Cloud into the
+  inventory.
+- Cloud application usage sync (License Assignments, Software Licenses,
+  Software Usage Records): Bring seats, users and last sign-in dates in from
+  cloud applications or the single sign-on service.
+- Help desk link (Assets): Exchange assets and their users with a separate
+  help desk system, so that a ticket shows the asset.
+- Electronic signature at handover (Agreement Signatures): Capture the
+  employee's signature when an asset is handed over.
+- Software name recognition (Software Installations, Software Products):
+  Match the raw names of found software to a maintained catalog with clean
+  product names, publishers and end-of-support dates.
+- Depreciation calculation (Assets, Depreciation Methods): Work out the
+  current value of each asset on a schedule from its cost, date and rule.
+- End-of-life date lookup (Asset Models, Software Products): Get the
+  end-of-life and end-of-support dates of a model or software version from
+  an outside source.
+- Accounting export (Assets): Send new assets, their value and disposals
+  to the accounting system.
+- Shipment tracking (Asset Shipments): Create shipping labels and get the
+  delivery status from the carrier.
+- Reseller order import (Assets, Purchase Orders): Take orders and their
+  devices from a reseller such as CDW into the inventory.
 
 Requirements, checked first in step 1. Nothing is built before
 they are met. Anything missing is offered together, not one
@@ -214,18 +261,18 @@ up front.
    Then ask upfront: "We recommend a short questionnaire first, so the setup
    fits your company. Or we can implement the common setup now." In the same
    message, tell the user what else is possible: "On request we can also add
-   Replacement planning, Equipment requests, Asset relationships, Installed
-   software and license compliance, IT purchase orders and 25 more. Just ask
-   if you want to see the full list." This is information, not a question.
+   Lost and stolen assets, Asset shipments, Discovered devices, Mobile
+   lines, Asset relationships and 20 more. Just ask if you want to see the
+   full list." This is information, not a question.
 
    If the user chooses the common setup, or gives no preference, include the
-   core features and the common features (Software license records,
-   Retirement and disposal, Physical inventory audits), and apply any
-   feature choices already named in the request. Also available features
-   (Discovered device matching, Accessories and consumables stock, Contracts
-   and renewals, License seat assignment, Repairs and maintenance, Signed
-   receipt of equipment, Asset depreciation, Data wipe records) are included
-   only when the request or questionnaire chooses them.
+   core features and the common features (Asset disposals, Contracts, Asset
+   audits, License assignments, Maintenance records), and apply any feature
+   choices already named in the request. Also available features
+   (Accessories and consumables, Asset requests, Equipment agreements,
+   Replacement planning, Software installations, Purchase orders, Data
+   wipes, Depreciation) are included only when the request or questionnaire
+   chooses them.
 
    If the user chooses the questionnaire, ask which features to include, in
    two messages. The core features are always included and are not listed.
@@ -260,3 +307,20 @@ up front.
    are the headline result and must always be shown. Never omit
    them, paraphrase them, or partially restate them. Never skip
    the verification run that produces them.
+
+   Before that response, write `itam-automations-requirements.md` with the
+   implementation notes whose entities are all in the module now, in the
+   folder you work in, or hand it to the user as a file when there is none.
+   Leave out every note with an entity that was not built. For each one:
+   what has to happen, the entities it works with, how the work is done by
+   hand until then, and what is to be decided (the tool, the connection, how
+   often). Set nothing up and ask nothing. When no note is left, write no
+   file.
+
+   After the counts, tell the user in one sentence where the file is and
+   that the module works without it.
+
+   The user can have any of them set up later, in a separate session, or
+   connect it with a tool such as Zapier. When you are asked to, pick the
+   most direct way the other tool supports: a webhook if it can send its
+   changes, otherwise a schedule for the agent, otherwise a file import.

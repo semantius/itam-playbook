@@ -1,8 +1,8 @@
 # ITAM Playbook
 
 Free IT Asset Management (ITAM) playbook skill: give it to Meta Muse, Grok
-Bot or Claude Code and your agent builds it for you: Asset Model, Hardware
-Asset, Asset Category, Location, and more.
+Bot or Claude Code and your agent builds it for you: Asset Models, Assets,
+Locations, Manufacturers, and more.
 
 Know every asset you own, what it costs, and where it is in its life, across
 hardware, software, SaaS, and cloud. Your agent builds it as a module on
@@ -13,19 +13,18 @@ records, rules and permissions are yours.
 
 ## What you get
 
-A working IT Asset Management module. The common setup includes Hardware
-asset register, Asset assignment, Software license records, Retirement and
-disposal, Physical inventory audits.
+A working IT Asset Management module. The common setup includes Asset
+inventory, Asset assignments, Software licenses, Asset disposals, Contracts,
+Asset audits, License assignments, Maintenance records.
 
-Common setup entities: Asset Model, Hardware Asset, Asset Category,
-Location, Manufacturer, Vendor, Asset Assignment, Department, Employee,
-Software License, Software Product, Asset Disposal, Asset Audit, Audit
-Result.
+Common setup entities: Asset Models, Assets, Locations, Manufacturers,
+Vendors, Asset Assignments, Departments, Employees, Software Licenses,
+Software Products, Asset Disposals, Contracts, Covered Assets, Asset Audits,
+Audit Results, License Assignments, Maintenance Records.
 
-Also available in the questionnaire: Discovered device matching, Accessories
-and consumables stock, Contracts and renewals, License seat assignment,
-Repairs and maintenance, Signed receipt of equipment, Asset depreciation,
-Data wipe records.
+Also available in the questionnaire: Accessories and consumables, Asset
+requests, Equipment agreements, Replacement planning, Software
+installations, Purchase orders, Data wipes, Depreciation.
 
 We recommend a short questionnaire first, so the setup fits your
 company. Or your agent can implement the common setup. If a module
